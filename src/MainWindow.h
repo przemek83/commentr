@@ -66,6 +66,9 @@ private:
 
     void setProperLangActionForMode(SyntaxLang mode);
 
+    void updateEditorActionsAvailability(
+        const EditorActionsAvailability& actionsAvailability);
+
     void setAvailableFunctionalities(bool visible);
 
     void changeTabPosition(QTabWidget::TabPosition position);
@@ -146,8 +149,6 @@ private slots:
     void currentTabPageChanged(int index);
 
     void clipboardDataChanged();
-
-    void copyAndCutAvailabilityChanged(bool available);
 
     void showMainPage();
 

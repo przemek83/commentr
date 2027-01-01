@@ -164,24 +164,21 @@ void EditorTabPage::searchStringChanged([[maybe_unused]] const QString& string)
     searchNext();
 }
 
-bool EditorTabPage::undoAvailable() const { return undoAvailable_; }
-
-bool EditorTabPage::redoAvailable() const { return redoAvailable_; }
-
-bool EditorTabPage::selectionEmpty() const { return selectionEmpty_; }
+EditorActionsAvailability EditorTabPage::actionsAvailability() const
+{
+    return actionsAvailability_;
+}
 
 void EditorTabPage::redoAvailabilityChanged(bool available)
 {
-    redoAvailable_ = available;
-
-    Q_EMIT redoIsAvailable(redoAvailable_);
+    actionsAvailability_.canRedo = available;
+    Q_EMIT actionsAvailabilityChanged(actionsAvailability_);
 }
 
 void EditorTabPage::undoAvailabilityChanged(bool available)
 {
-    undoAvailable_ = available;
-
-    Q_EMIT undoIsAvailable(undoAvailable_);
+    actionsAvailability_.canUndo = available;
+    Q_EMIT actionsAvailabilityChanged(actionsAvailability_);
 }
 
 void EditorTabPage::redo() { codeViewer_->redo(); }
@@ -190,9 +187,8 @@ void EditorTabPage::undo() { codeViewer_->undo(); }
 
 void EditorTabPage::copyAndCutAvailable(bool available)
 {
-    selectionEmpty_ = !available;
-
-    Q_EMIT copyCutIsAvailable(available);
+    actionsAvailability_.hasSelection = available;
+    Q_EMIT actionsAvailabilityChanged(actionsAvailability_);
 }
 
 void EditorTabPage::copy() { codeViewer_->copy(); }

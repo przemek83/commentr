@@ -5,6 +5,7 @@
 
 #include <QWidget>
 
+#include "EditorActionsAvailability.h"
 #include "File.h"
 #include "SyntaxLang.h"
 
@@ -31,15 +32,11 @@ public:
 
     void zoom(bool in);
 
-    bool undoAvailable() const;
-
-    bool redoAvailable() const;
+    EditorActionsAvailability actionsAvailability() const;
 
     void redo();
 
     void undo();
-
-    bool selectionEmpty() const;
 
     void copy();
 
@@ -70,11 +67,7 @@ private:
 
     CodeViewer* codeViewer_;
 
-    bool undoAvailable_{false};
-
-    bool redoAvailable_{false};
-
-    bool selectionEmpty_{true};
+    EditorActionsAvailability actionsAvailability_;
 
     SyntaxLang mode_{SyntaxLang::PLAIN_TEXT};
 
@@ -108,11 +101,8 @@ private slots:
     void copyAndCutAvailable(bool available);
 
 signals:
-    void redoIsAvailable(bool available);
-
-    void undoIsAvailable(bool available);
-
-    void copyCutIsAvailable(bool available);
+    void actionsAvailabilityChanged(
+        EditorActionsAvailability actionsAvailability);
 };
 
 #endif  // EDITORTABPAGE_H

@@ -17,6 +17,7 @@
 #include "CodeViewer.h"
 #include "Common.h"
 #include "Config.h"
+#include "EditorActionsAvailability.h"
 #include "File.h"
 #include "FileBrowser/BrowseFilesWidget.h"
 #include "Highlighters/Highlighter.h"
@@ -308,14 +309,12 @@ void MainWindow::createNewTab(File file)
 
     editorTabPage->setLineWrap(config_.lineWrap());
 
-    connect(editorTabPage, &EditorTabPage::redoIsAvailable,
-            [this](bool available) { ui_->actionRedo->setEnabled(available); });
-
-    connect(editorTabPage, &EditorTabPage::undoIsAvailable,
-            [this](bool available) { ui_->actionUndo->setEnabled(available); });
-
-    connect(editorTabPage, &EditorTabPage::copyCutIsAvailable, this,
-            &MainWindow::copyAndCutAvailabilityChanged);
+    connect(editorTabPage, &EditorTabPage::actionsAvailabilityChanged, this,
+            [this, editorTabPage](EditorActionsAvailability actionsAvailability)
+            {
+                if (ui_->tabWidget->currentWidget() == editorTabPage)
+                    updateEditorActionsAvailability(actionsAvailability);
+            });
 
     int newestIndex = ui_->tabWidget->addTab(editorTabPage, fileName);
 
@@ -567,10 +566,7 @@ void MainWindow::currentTabPageChanged(int index)
 
         if (currentTab != nullptr)
         {
-            ui_->actionRedo->setEnabled(currentTab->redoAvailable());
-            ui_->actionUndo->setEnabled(currentTab->undoAvailable());
-            ui_->actionCopy->setEnabled(!currentTab->selectionEmpty());
-            ui_->actionCut->setEnabled(!currentTab->selectionEmpty());
+            updateEditorActionsAvailability(currentTab->actionsAvailability());
             clipboardDataChanged();
             setProperLangActionForMode(currentTab->getMode());
             ui_->menuLanguage_mode->setEnabled(true);
@@ -584,6 +580,15 @@ void MainWindow::currentTabPageChanged(int index)
     ui_->actionCut->setEnabled(false);
     ui_->actionPaste->setEnabled(false);
     ui_->menuLanguage_mode->setEnabled(false);
+}
+
+void MainWindow::updateEditorActionsAvailability(
+    const EditorActionsAvailability& actionsAvailability)
+{
+    ui_->actionUndo->setEnabled(actionsAvailability.canUndo);
+    ui_->actionRedo->setEnabled(actionsAvailability.canRedo);
+    ui_->actionCopy->setEnabled(actionsAvailability.hasSelection);
+    ui_->actionCut->setEnabled(actionsAvailability.hasSelection);
 }
 
 void MainWindow::undo() const
@@ -609,12 +614,6 @@ void MainWindow::clipboardDataChanged()
     const QClipboard* clipboard{QApplication::clipboard()};
 
     ui_->actionPaste->setEnabled(!clipboard->text().isEmpty());
-}
-
-void MainWindow::copyAndCutAvailabilityChanged(bool available)
-{
-    ui_->actionCopy->setEnabled(available);
-    ui_->actionCut->setEnabled(available);
 }
 
 void MainWindow::copy()

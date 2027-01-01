@@ -153,7 +153,7 @@ private slots:
 
     void showStatusMsg(const QString& msg);
 
-    void focusHasChanged(QWidget* old, QWidget* now);
+    void focusHasChanged(QWidget* old, QWidget* current);
 
     void createNewTab(File file);
 

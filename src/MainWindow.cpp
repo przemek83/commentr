@@ -477,7 +477,7 @@ void MainWindow::qtStylePicked()
         return;
 
     QString style{action->text()};
-    if (QWidget * focusWidget{QApplication::focusWidget()};
+    if (QWidget* focusWidget{QApplication::focusWidget()};
         focusWidget != nullptr)
         focusWidget->clearFocus();
 
@@ -996,10 +996,11 @@ void MainWindow::setAvailableFunctionalities(bool visible)
     ui_->menuHelp->setEnabled(visible);
 }
 
-void MainWindow::focusHasChanged([[maybe_unused]] QWidget* old, QWidget* now)
+void MainWindow::focusHasChanged([[maybe_unused]] QWidget* old,
+                                 QWidget* current)
 {
-    const auto* codeViewer{dynamic_cast<CodeViewer*>(now)};
-    const auto* lineEdit{dynamic_cast<QLineEdit*>(now)};
+    const auto* codeViewer{dynamic_cast<CodeViewer*>(current)};
+    const auto* lineEdit{dynamic_cast<QLineEdit*>(current)};
     bool keyboardFocusWidget{(lineEdit != nullptr) || (codeViewer != nullptr)};
     ui_->actionShow_hide_keyboard->setEnabled(keyboardFocusWidget);
 }

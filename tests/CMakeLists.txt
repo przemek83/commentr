@@ -38,6 +38,8 @@ set(${PROJECT_TESTS}_SOURCES
     CommonTest.cpp
     BackButtonHandlerTest.h
     BackButtonHandlerTest.cpp
+    EditorTabPageTest.h
+    EditorTabPageTest.cpp
     EnhancedLineEditTest.h
     EnhancedLineEditTest.cpp
     ProxyStyleTest.h

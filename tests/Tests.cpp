@@ -7,6 +7,7 @@
 #include "CSharpHighlighterTest.h"
 #include "CommonTest.h"
 #include "ConfigTest.h"
+#include "EditorTabPageTest.h"
 #include "EnhancedLineEditTest.h"
 #include "FileExplorerTest.h"
 #include "FileTest.h"
@@ -86,6 +87,9 @@ int main(int argc, char* argv[])
 
     BackButtonHandlerTest backButtonHandlerTest;
     status = std::max(status, QTest::qExec(&backButtonHandlerTest));
+
+    EditorTabPageTest editorTabPageTest;
+    status = std::max(status, QTest::qExec(&editorTabPageTest));
 
     return status;
 }

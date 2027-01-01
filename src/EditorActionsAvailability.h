@@ -4,9 +4,9 @@
 
 struct alignas(int) EditorActionsAvailability
 {
-    bool canUndo{false};
-    bool canRedo{false};
-    bool hasSelection{false};
+    bool canUndo_{false};
+    bool canRedo_{false};
+    bool hasSelection_{false};
 };
 
 Q_DECLARE_METATYPE(EditorActionsAvailability)

@@ -585,10 +585,10 @@ void MainWindow::currentTabPageChanged(int index)
 void MainWindow::updateEditorActionsAvailability(
     const EditorActionsAvailability& actionsAvailability)
 {
-    ui_->actionUndo->setEnabled(actionsAvailability.canUndo);
-    ui_->actionRedo->setEnabled(actionsAvailability.canRedo);
-    ui_->actionCopy->setEnabled(actionsAvailability.hasSelection);
-    ui_->actionCut->setEnabled(actionsAvailability.hasSelection);
+    ui_->actionUndo->setEnabled(actionsAvailability.canUndo_);
+    ui_->actionRedo->setEnabled(actionsAvailability.canRedo_);
+    ui_->actionCopy->setEnabled(actionsAvailability.hasSelection_);
+    ui_->actionCut->setEnabled(actionsAvailability.hasSelection_);
 }
 
 void MainWindow::undo() const

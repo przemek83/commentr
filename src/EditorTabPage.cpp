@@ -171,13 +171,13 @@ EditorActionsAvailability EditorTabPage::actionsAvailability() const
 
 void EditorTabPage::redoAvailabilityChanged(bool available)
 {
-    actionsAvailability_.canRedo = available;
+    actionsAvailability_.canRedo_ = available;
     Q_EMIT actionsAvailabilityChanged(actionsAvailability_);
 }
 
 void EditorTabPage::undoAvailabilityChanged(bool available)
 {
-    actionsAvailability_.canUndo = available;
+    actionsAvailability_.canUndo_ = available;
     Q_EMIT actionsAvailabilityChanged(actionsAvailability_);
 }
 
@@ -187,7 +187,7 @@ void EditorTabPage::undo() { codeViewer_->undo(); }
 
 void EditorTabPage::copyAndCutAvailable(bool available)
 {
-    actionsAvailability_.hasSelection = available;
+    actionsAvailability_.hasSelection_ = available;
     Q_EMIT actionsAvailabilityChanged(actionsAvailability_);
 }
 

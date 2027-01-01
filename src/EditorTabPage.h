@@ -22,8 +22,8 @@ class EditorTabPage : public QWidget
 {
     Q_OBJECT
 public:
-    EditorTabPage(File file, float fontSize, Config& config,
-                  SpellChecker& spellChecker, QWidget* parent);
+    EditorTabPage(File file, Config& config, SpellChecker& spellChecker,
+                  QWidget* parent);
 
     ~EditorTabPage() override;
 

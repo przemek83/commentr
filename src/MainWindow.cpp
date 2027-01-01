@@ -303,9 +303,8 @@ void MainWindow::createNewTab(File file)
 
     const QString fileName{file.getFileName()};
 
-    EditorTabPage* editorTabPage{
-        new EditorTabPage(std::move(file), config_.fontSize(), config_,
-                          spellChecker_, ui_->tabWidget)};
+    EditorTabPage* editorTabPage{new EditorTabPage(
+        std::move(file), config_, spellChecker_, ui_->tabWidget)};
 
     editorTabPage->setLineWrap(config_.lineWrap());
 

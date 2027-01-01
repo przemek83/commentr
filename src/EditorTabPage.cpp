@@ -21,7 +21,7 @@
 #include "SpellChecker.h"
 #include "ui_EditorTabPage.h"
 
-EditorTabPage::EditorTabPage(File file, float fontSize, Config& config,
+EditorTabPage::EditorTabPage(File file, Config& config,
                              SpellChecker& spellChecker, QWidget* parent)
     : QWidget(parent),
       ui_{std::make_unique<Ui::EditorTabPage>()},
@@ -33,7 +33,7 @@ EditorTabPage::EditorTabPage(File file, float fontSize, Config& config,
     ui_->setupUi(this);
 
     QFont actualEditorFont(codeViewer_->font());
-    actualEditorFont.setPointSizeF(fontSize);
+    actualEditorFont.setPointSizeF(config_.fontSize());
     codeViewer_->setFont(actualEditorFont);
 
     ui_->verticalLayout->insertWidget(0, codeViewer_);
